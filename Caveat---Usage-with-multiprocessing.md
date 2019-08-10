@@ -1,5 +1,5 @@
 # Too Long; Didn't Read
-Compare [the broken code](https://github.com/TylerGubala/blenderpy/wiki/_new#code-without-the-fix) with [the fixed code](https://github.com/TylerGubala/blenderpy/wiki/_new#fixed-code). You must manage the `sys.path` when using `multiprocessing` classes.
+Compare [the broken code](https://github.com/TylerGubala/blenderpy/wiki/Caveat---Usage-with-multiprocessing#code-without-the-fix) with [the fixed code](https://github.com/TylerGubala/blenderpy/wiki/_new#fixed-code). You must manage the `sys.path` when using `multiprocessing` classes.
 # Overview
 * `multiprocessing` allows Python to perform tasks faster by segregating work between multiple processes
 * Because any `multiprocessing` work occurs in a new process, the bootstrapping code for Python needs to copy over prerequisite data
