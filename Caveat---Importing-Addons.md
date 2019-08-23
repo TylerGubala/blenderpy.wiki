@@ -108,9 +108,9 @@ import bpy
 import bmesh
 import object_print3d_utils
 
-if os.path.splitext(os.path.basename(sys.executable)).startswith("blender"):
+if os.path.splitext(os.path.basename(sys.executable))[0].startswith("blender"):
     import object_print3d_utils
-elif os.path.splitext(os.path.basename(sys.executable)).startswith("python"):
+elif os.path.splitext(os.path.basename(sys.executable))[0].startswith("python"):
     from object_print3d_utils.mesh_helpers import bmesh_copy_from_object
 ```
 
