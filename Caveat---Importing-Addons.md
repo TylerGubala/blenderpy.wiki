@@ -90,6 +90,30 @@ bm.free()
 bmesh_copy_from_object(basic_cube).calc_volume()
 ```
 
+## Development of new GUI addons
+
+Sometimes you will need access to the GUI for testing of panel creation, etc, etc, during development but will need to just do basic tests during continuous integration for features of the API; perhaps not needing the GUI and panel functionality.
+
+To avoid panel creation errors you can check which application is currently running. If it's Blender, do the panel creation, if it's Python, do basic API import.
+
+```python
+#! /usr/bin/python
+# -*- coding: utf-8 -*-
+"""Example highlighting how to import an function of an addon
+"""
+import os
+import sys
+
+import bpy
+import bmesh
+import object_print3d_utils
+
+if os.path.splitext(os.path.basename(sys.executable)).startswith("blender"):
+    import object_print3d_utils
+elif os.path.splitext(os.path.basename(sys.executable)).startswith("python"):
+    from object_print3d_utils.mesh_helpers import bmesh_copy_from_object
+```
+
 # Further Reading
 
 See also
