@@ -15,9 +15,11 @@ Then, you will be able to open any Blender file using ESFileExplorer (working on
 Attempting to install the APK onto a recent Android (9) AVD emulator seems fruitless however since it rejects the APK and does not provide error logging:
 
 ![system install error v9](images/platform_android/avd_apk_install_failure.PNG)
+
 Above: the error we recieve when installing the `.apk` from within the system.
 
 ![Drag and drop error v9](images/platform_android/avd_apk_error_string_error.PNG)
+
 Above: the error we recieve when performing a "drag and drop" `.apk` install.
 
 We can try to install it onto a Android 6 system image, but you will encounter a similar error:
@@ -25,6 +27,7 @@ We can try to install it onto a Android 6 system image, but you will encounter a
 ![our system image of choice](images/platform_android/avd_new_emulator_v6.PNG)
 
 ![drag and drop v6](images/platform_android/avd_apk_error_onv6_no_matching_abis.PNG)
+
 Above: the error we recieve when performing a "drag and drop" `.apk` install.
 
 Despite being somewhat disappointing, this at least signals us to what the problem is.
