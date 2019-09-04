@@ -55,3 +55,5 @@ So, despite there being some work to be done I think Blender and `bpy` on Androi
 ## Alternative Solution
 
 It may also be possible to push the libraries to /system/lib through the emulator per [this stackoverflow answer](https://android.stackexchange.com/a/179485) but I have not tested that yet.
+
+![the necessary libs](images/platform_android/necessary_libs.PNG)
