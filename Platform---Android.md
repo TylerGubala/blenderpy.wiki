@@ -38,6 +38,8 @@ This could however just be because of the android system image being compiled fo
 
 ![The correct system image!](images/platform_android/avd_android_v6armeabi-v7a_image.PNG)
 
+Once the system image is created, wait for it to boot up (can take over 20 minutes _do not be surprised_) and then drag and drop the `.apk` on your host computer from the Downloads folder into the Android Emulator window.
+
 Be prepared to wait, as using an emulator to emulate the processes and functions of hardware that does not match your own can be quite tedious.
 
 _Some time later..._
