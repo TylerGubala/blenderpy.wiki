@@ -51,3 +51,7 @@ _Some time later..._
 As can be seen, Blender was installed, but it had to be on the correct implementation, since the native binaries providing underlying implementations only functioned on the `armeabi-v7a` version of the emulator.
 
 So, despite there being some work to be done I think Blender and `bpy` on Android is quite possible.
+
+# Alternative Solution
+
+It may also be possible to push the libraries to /system/lib through the emulator per [this stackoverflow answer](https://android.stackexchange.com/a/179485) but I have not tested that yet.
