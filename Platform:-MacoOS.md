@@ -1,0 +1,1 @@
+# Building Blender as Python Module on Mac
