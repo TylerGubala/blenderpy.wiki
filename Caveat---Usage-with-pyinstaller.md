@@ -44,3 +44,7 @@ dist\test\test
 
 [  Should see "Successfully imported bpy!"  ]
 ```
+
+## Additional reading
+
+See [#28](https://github.com/TylerGubala/blenderpy/issues/28)
