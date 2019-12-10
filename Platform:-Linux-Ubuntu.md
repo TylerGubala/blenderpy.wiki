@@ -1,5 +1,15 @@
 # Build Script for `bpy.so` on Linux Ubuntu
 
+To facilitate the building of Blender as a Python module, a custom script will be made in your home directory.
+
+Enter a terminal session and create a new file with
+
+```bash
+nano build_bpy.sh
+```
+
+A terminal based text editor will come up. Into it, type in the below script.
+
 ```bash
 mkdir .blenderpy
 mkdir .blenderpy/${1:-master}
@@ -28,3 +38,21 @@ find bin -maxdepth 1 -type d -exec cp -R {} ../build_linux_bpy_custom_test/venv/
 
 ../build_linux_bpy_custom_test/venv/bin/${2:-python3.7} -c "import bpy; bpy.ops.render.render(write_still=True)" | tee ../build_linux_bpy_custom_test.log
 ```
+
+Press [Ctrl]+[X] to save the file. Save the buffer over the previous file (don't change the name) Then add execution permissions like so once you are back in the terminal.
+
+```bash
+chmod u+x build_bpy.so
+```
+
+Now you can build Blender using the script the following way:
+
+```bash
+./build_bpy.sh v2.80 python3.7
+```
+
+Where `v2.80` is the release of Blender you want to build and `python3.7` is the Python version it targets.
+
+If both arguments are left out it will simply grab Blender at the `master` branch and test it against Python 3.7.
+
+Build files are located at `.blenderpy/TAG_YOU_CHOSE/build_linux_bpy_custom/bin`.
