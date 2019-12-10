@@ -1,6 +1,6 @@
 # Build Script for `bpy.so` on Linux Ubuntu
 
-```python
+```bash
 mkdir .blenderpy
 mkdir .blenderpy/${1:-master}
 cd .blenderpy/${1:-master}
@@ -17,7 +17,7 @@ cd build_linux_bpy_custom
 
 cmake ../blender -DWITH_AUDASPACE=OFF -DWITH_PYTHON_INSTALL=OFF -DWITH_PYTHON_MODULE=ON
 
-make install -j4 | tee ../build_linux_bpy_custom_build.log
+make install -j$($(nproc) + 1) | tee ../build_linux_bpy_custom_build.log
 
 mkdir ../build_linux_bpy_custom_test
 
