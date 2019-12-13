@@ -27,7 +27,7 @@ cd build_linux_bpy_custom
 
 cmake ../blender -DWITH_AUDASPACE=OFF -DWITH_PYTHON_INSTALL=OFF -DWITH_PYTHON_MODULE=ON
 
-make install -j$($(nproc) + 1) | tee ../build_linux_bpy_custom_build.log
+make install -j$(nproc) | tee ../build_linux_bpy_custom_build.log
 
 mkdir ../build_linux_bpy_custom_test
 
