@@ -42,7 +42,7 @@ find bin -maxdepth 1 -type d -exec cp -R {} ../build_linux_bpy_custom_test/venv/
 Press [Ctrl]+[X] to save the file. Save the buffer over the previous file (don't change the name) Then add execution permissions like so once you are back in the terminal.
 
 ```bash
-chmod u+x build_bpy.so
+chmod u+x build_bpy.sh
 ```
 
 Now you can build Blender using the script the following way:
