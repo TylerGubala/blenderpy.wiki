@@ -2,73 +2,60 @@
 
 `bpy.so` can be built on MacOS but is not perfect. It is missing the Audaspace (and therefore audio) and OpenMP (and therefore parallelism) functionality.
 
-Below is the working build script at the time of writing. It will be a little bit until I can get this working reliably enough to provide a wheel for MacOS.
+To facilitate the building of Blender as a Python module, a custom script will be made in your home directory.
 
-## Build Script
+Enter a terminal session and create a new file with
 
 ```bash
-export PATH="/Applications/CMake.app/Contents/bin":"$PATH"
-echo PATH="/Applications/CMake.app/Contents/bin":"\$PATH" >> ~/.profile
+nano build_bpy.sh
+```
+
+A terminal based text editor will come up. Into it, type in the below script.
+
+```bash
 mkdir .blenderpy
-cd .blenderpy
-mkdir master
-cd master
-git clone http://git.blender.org/blender.git
+mkdir .blenderpy/${1:-master}
+cd .blenderpy/${1:-master}
+git clone http://git.blender.org/blender.git -b ${1:-master}
 cd blender
+git submodule update --remote
+git submodule update --init --recursive
+git submodule foreach git checkout master
+git submodule foreach git pull --rebase origin master
 make update
 cd ..
-mkdir build_bpy_darwin_custom
-cd build_bpy_darwin_custom
-cmake ../blender -DWITH_PLAYER=OFF -DWITH_PYTHON_INSTALL=OFF -DWITH_PYTHON_MODULE=ON -DWITH_OPENMP=OFF -DWITH_AUDASPACE=OFF
-make install
+mkdir build_darwin_bpy_custom
+cd build_darwin_bpy_custom
+
+cmake ../blender -DWITH_AUDASPACE=OFF -DWITH_PYTHON_INSTALL=OFF -DWITH_PYTHON_MODULE=ON
+
+make install -j$(nproc) | tee ../build_darwin_bpy_custom_build.log
+
+mkdir ../build_darwin_bpy_custom_test
+
+${2:-python3.7} -m venv ../build_darwin_bpy_custom_test/venv
+
+cp bin/bpy.so ../build_darwin_bpy_custom_test/venv/lib/${2:-python3.7}/site-packages
+mkdir ../build_darwin_bpy_custom_test/venv/lib/${2:-python3.7}/Resources
+find bin -maxdepth 1 -type d -exec cp -R {} ../build_darwin_bpy_custom_test/venv/lib/${2:-python3.7}/Resources \;
+
+../build_darwin_bpy_custom_test/venv/bin/${2:-python3.7} -c "import bpy; bpy.ops.render.render(write_still=True)" | tee ../build_darwin_bpy_custom_test.log
 ```
 
-## Installation Script
-```bash
-python3 -m venv ~/.blenderpy/venv # Or wherever you want your venv
-
-cp bin/bpy.so ~/.blenderpy/venv/lib/python3.7/site-packages
-
-mkdir ~/.blenderpy/venv/python3.7/Resources
-# Because of an OSX packaging scheme, Blender's script directory search was changed
-
-cp -R bin/2.82 ~/.blenderpy/venv/lib/python3.7/Resources
-```
-
-## Testing out
-
-```bash
-source ~/.blenderpy/venv/bin/activate
-(venv)python3
-```
+Press [Ctrl]+[X] to save the file. Save the buffer over the previous file (don't change the name) Then add execution permissions like so once you are back in the terminal.
 
 ```bash
-Python 3.7.5 (v3.7.5:5c02a39a0b, Oct 14 2019, 18:49:57)
-[Clang 6.0 (clang-600.0.57)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
+chmod u+x build_bpy.sh
 ```
 
-_in_
+Now you can build Blender using the script the following way:
 
 ```bash
->>> import bpy
->>> dir(bpy)
+./build_bpy.sh v2.80 python3.7
 ```
 
-_out_
+Where `v2.80` is the release of Blender you want to build and `python3.7` is the Python version it targets.
 
-```python
-['__all__', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__path__', '__spec__', 'app', 'context', 'data', 'msgbus', 'ops', 'path', 'props', 'types', 'utils']
-```
+If both arguments are left out it will simply grab Blender at the `master` branch and test it against Python 3.7.
 
-_in_
-
-```bash
->>> quit()
-```
-
-_out_
-
-```bash
-Error: Not freed memory blocks: 8, total unfreed memory 0.010223 MB
-```
+Build files are located at `.blenderpy/TAG_YOU_CHOSE/build_darwin_bpy_custom/bin`.
