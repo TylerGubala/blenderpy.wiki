@@ -27,7 +27,7 @@ cd ..
 mkdir build_darwin_bpy_custom
 cd build_darwin_bpy_custom
 
-cmake ../blender -DWITH_AUDASPACE=OFF -DWITH_PYTHON_INSTALL=OFF -DWITH_PYTHON_MODULE=ON
+cmake ../blender -DWITH_PLAYER=OFF -DWITH_PYTHON_INSTALL=OFF -DWITH_PYTHON_MODULE=ON -DWITH_OPENMP=OFF -DWITH_AUDASPACE=OFF
 
 make install -j$(nproc) | tee ../build_darwin_bpy_custom_build.log
 
