@@ -14,7 +14,7 @@ pip install bpy
 
 ### Installation
 
-`py -m pip install bpy`
+`pip install bpy`
 
 ## Option 2 - Build from sources using pypi
 
