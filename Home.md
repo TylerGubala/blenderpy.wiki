@@ -21,7 +21,9 @@ pip install bpy
 ### Prerequisites
 
 1. Windows users must have Visual Studio 2013 or later and C++ build tools installed to build from sources
-2. ALL users must have an SVN command-line provider to build from sources (see https://stackoverflow.com/questions/1625406/using-tortoisesvn-via-the-command-line) (this is a requirement as it is how we determine the correct release tag to grab, if any)
+2. ALL users must have `git` installed
+3. ALL users must have an SVN command-line provider to build from sources (this is a requirement as it is how we determine the correct release tag to grab, if any)
+    * The recommended `svn` for Windows is TortoiseSVN
 4. ALL users must have `future-fstrings` installed `pip install -U future-fstrings`
 5. Users of Python versions 3.4 and below will probably need to update `setuptools` `pip install -U setuptools`
 6. Up-to-date `wheel` (if distributing)
