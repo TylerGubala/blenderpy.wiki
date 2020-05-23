@@ -20,13 +20,16 @@ pip install bpy
 
 ### Prerequisites
 
+ALL users should have the [prerequisites listed on Blender's Wiki page for building Blender on their operating system](https://wiki.blender.org/wiki/Building_Blender). Please see this page before performing any kind of build on Blender!
+
 1. Windows users must have Visual Studio 2013 or later and C++ build tools installed to build from sources
-2. ALL users must have `git` installed
-3. ALL users must have an SVN command-line provider to build from sources (this is a requirement as it is how we determine the correct release tag to grab, if any)
+2. ALL users must have `cmake` 3.13.5 or higher
+3. ALL users must have `git` installed
+4. ALL users must have an SVN command-line provider to build from sources (this is a requirement as it is how we determine the correct release tag to grab, if any)
     * The recommended `svn` for Windows is TortoiseSVN
-4. ALL users must have `future-fstrings` installed `pip install -U future-fstrings`
-5. Users of Python versions 3.4 and below will probably need to update `setuptools` `pip install -U setuptools`
-6. Up-to-date `wheel` (if distributing)
+5. ALL users must have `future-fstrings` installed `pip install -U future-fstrings`
+6. Users of Python versions 3.4 and below will probably need to update `setuptools` `pip install -U setuptools`
+7. Up-to-date `wheel` (if distributing)
 
 ### Installation
 
@@ -49,8 +52,8 @@ pip install bpy
 7. Clean up using the remaining functionality from the superclasses `build_ext` and `Extension`
 8. bpy.pyd/ .so should now be installed into the site-packages
 
-#### Windows and MacOS steps only
+#### Post install
 
-Windows and MacOS have special requirements on where to find the Blender scripts. Therefore an additional command needs to be run after installation on these OS platforms.
+Blender has special requirements on where to find the Blender scripts. Therefore an additional command needs to be run after installation.
 
 `bpy_post_install`
