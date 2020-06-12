@@ -6,15 +6,19 @@ This repository installs a python module of blender after running
 pip install bpy
 ```
 
-## Option 1 - Get prebuilt bdist_wheel from pypi
+## ~Option 1 - Get prebuilt bdist_wheel from pypi~
 
-### Prerequisites
+### ~Prerequisites~
 
-1. A supported python installation with pip installed
+1. ~A supported python installation with pip installed~
 
-### Installation
+### ~Installation~
 
-`pip install bpy`
+~`pip install bpy`~
+
+**THIS WILL NOT BE AVAILABLE UNTIL [PYPA INCREASES THE UPLOAD LIMIT](https://github.com/pypa/pypi-support/issues/362)**
+
+Please for the time being either install [wheels on Google Drive](https://drive.google.com/drive/folders/1uSiTQLvlUxu7PDT2TCT4XIrwGwn1WWph?usp=sharing) or build from sources.
 
 ## Option 2 - Build from sources using pypi
 
