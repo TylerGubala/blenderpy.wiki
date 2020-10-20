@@ -4,7 +4,7 @@ Building the Blender Python module can sometimes be difficult for first time use
 
 ## Prerequisites
 
-Before expecting a complete build from sources you must install the bare minimum dependencies listed on [the Blender Wiki pages for building Blender 3D](https://wiki.blender.org/wiki/Building_Blender). Follow the links through the web pages to 
+Before expecting a complete build from sources you must install the bare minimum dependencies listed on [the Blender Wiki pages for building Blender 3D](https://wiki.blender.org/wiki/Building_Blender). Follow the links through the web pages to find your system and get all the necessary binaries from the package manager of your choice.
 
 ## Option1: Build from `sdist` hosted on pypi
 
